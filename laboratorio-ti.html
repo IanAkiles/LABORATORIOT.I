@@ -77,11 +77,10 @@ LAB.TI <small>Espaço do aluno</small></div><div class="header-actions"><a class
       const face = Math.abs(x) < 51 && y > -31 && y < 21;
       const eyes = ((x+25)**2/20 + (y+7)**2/80 < 1) || ((x-25)**2/20 + (y+7)**2/80 < 1);
       const smile = Math.abs(x) < 14 && Math.abs(y-(13-x*x*.025)) < 2.8;
-      const antenna = Math.abs(x) < 2.5 && y >= -65 && y <= -45 || x*x+(y+65)**2 < 28;
       const ears = Math.abs(x) > 69 && Math.abs(x) < 79 && Math.abs(y) < 16;
       const body = y > 51 && (y > 80 || x*x/(82*82)+(y-80)**2/(29*29) < 1);
-      if ((head && !face) || eyes || smile || antenna || ears || body) {
-        dots.push({x,y,z:Math.sqrt(Math.max(0,1-x*x/9000))*22,r:.65+Math.random()*.8,a:.45+Math.random()*.55});
+      if ((head && !face) || eyes || smile || ears || body) {
+        dots.push({x,y,z:Math.sqrt(Math.max(0,1-x*x/9000))*22,r:.4+Math.random()*.35,a:.45+Math.random()*.55});
       }
     }
   }
@@ -96,7 +95,7 @@ LAB.TI <small>Espaço do aluno</small></div><div class="header-actions"><a class
     const targetX = pointer ? (pointer.x/w-.5)*.5 : Math.sin(time*.00045)*.13;
     const targetY = pointer ? (pointer.y/h-.5)*.25 : 0;
     turnX += (targetX-turnX)*.06; turnY += (targetY-turnY)*.06;
-    const cy = (w <= 600 ? 280 : 320) + (paused?0:Math.sin(time*.0018)*4);
+    const cy = (w <= 600 ? 306 : 342) + (paused?0:Math.sin(time*.0018)*4);
     for (const p of dots) {
       const px = w/2+(p.x*Math.cos(turnX)+p.z*Math.sin(turnX))*scale;
       const py = cy+(p.y+p.z*turnY)*scale;
