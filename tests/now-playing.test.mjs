@@ -6,24 +6,54 @@ import vm from 'node:vm';
 const source=readFileSync(new URL('../assets/now-playing.js',import.meta.url),'utf8');
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 const track=(id='one')=>({status:'playing',track:{id,name:id,artists:'Artista',album:'Disco',image:'https://i.scdn.co/image/'+id,url:'https://open.spotify.com/track/'+id}});
-function setup({native=true,reduced=false,autoImage=true,deferTransition=false}={}){
+function setup({native=true,reduced=false,autoImage=true,deferTransition=false,nativeFailure=null}={}){
  const elements=new Map(),style=new Map(),probes=[],transitions=[];
- let tick,data=track(),pixels=[255,0,0,255],fail=false,canvasFailure=false;
+ let tick,data=track(),pixels=[255,0,0,255],fail=false,canvasFailure=false,now=100000;
  const el=id=>{
   if(!elements.has(id))elements.set(id,{hidden:false,textContent:'',listeners:{},removeAttribute(k){delete this[k];},addEventListener(k,fn){this.listeners[k]=fn;},getBoundingClientRect(){return {left:40,top:300,width:this.hidden?0:144,height:this.hidden?0:144};}});
   return elements.get(id);
  };
  class Image{set src(value){this.url=value;probes.push(this);if(autoImage)queueMicrotask(()=>this.onload());}}
+ el('now-playing').hidden=true;el('album-art').hidden=true;
  const document={hidden:false,getElementById:el,documentElement:{style:{setProperty(k,v){style.set(k,v);},removeProperty(k){style.delete(k);}}},createElement:()=>({getContext:()=>({drawImage(){if(canvasFailure)throw Error('CORS');},getImageData:()=>({data:pixels})})}),addEventListener(){}};
  if(native)document.startViewTransition=update=>{
+  if(nativeFailure==='throw')throw Error('transition unavailable');
+  if(nativeFailure==='reject')return {ready:Promise.reject(Error('capture failed')),finished:Promise.resolve(),skipTransition(){}};
   let finish;
   const entry={skipped:false,applied:false,ready:Promise.resolve(),finished:new Promise(resolve=>{finish=resolve;}),apply(){if(this.applied)return;this.applied=true;update();finish();},skipTransition(){this.skipped=true;queueMicrotask(()=>this.apply());}};
   transitions.push(entry);if(!deferTransition)entry.apply();return entry;
  };
- const context={URL,Image,AbortSignal,document,window:{JAM_API_ORIGIN:'https://jam.example',innerWidth:1200,innerHeight:800,matchMedia:()=>({matches:reduced}),addEventListener(){}},setInterval:fn=>{tick=fn;},fetch:async()=>{if(fail)throw Error('offline');return {ok:true,json:async()=>data};}};
+ const context={URL,Image,AbortSignal,Date:class extends Date{static now(){return now;}},document,window:{JAM_API_ORIGIN:'https://jam.example',innerWidth:1200,innerHeight:800,matchMedia:()=>({matches:reduced}),addEventListener(){}},setInterval:fn=>{tick=fn;},fetch:async()=>{if(fail)throw Error('offline');return {ok:true,json:async()=>data};}};
  vm.runInNewContext(source,context);
- return {el,style,probes,transitions,setPixels:value=>{pixels=value;},setCanvasFailure:()=>{canvasFailure=true;},offline:()=>{fail=true;},async next(value){data=value;await tick();await flush();}};
+ return {el,style,probes,transitions,advance:ms=>{now+=ms;},setPixels:value=>{pixels=value;},setCanvasFailure:()=>{canvasFailure=true;},offline:()=>{fail=true;},async next(value){data=value;await tick();await flush();}};
 }
+
+test('first Spotify preview does not wait for the artwork or color probe',async()=>{
+ const h=setup({autoImage:false});await flush();
+ assert.equal(h.el('now-playing').hidden,false);
+ assert.equal(h.el('track-name').textContent,'one');
+ assert.equal(h.el('album-art').src,track().track.image);
+ assert.equal(h.el('track-link').href,track().track.url);
+});
+
+test('temporary Spotify errors preserve the last preview briefly, but never after sharing is revoked',async()=>{
+ const h=setup();await flush();
+ await h.next({status:'unavailable'});
+ assert.equal(h.el('now-playing').hidden,false);assert.match(h.el('track-state').textContent,/ATUALIZANDO/);
+ h.advance(31000);await h.next({status:'unavailable'});
+ assert.equal(h.el('now-playing').hidden,true);assert.match(h.el('caption-detail').textContent,/Spotify/);
+ await h.next(track());await h.next({status:'not_shared'});assert.equal(h.el('now-playing').hidden,true);
+ await h.next(track());await h.next({status:'not_connected'});assert.equal(h.el('now-playing').hidden,true);
+ await h.next(track());h.offline();await h.next(track());assert.equal(h.el('now-playing').hidden,false);
+ h.advance(31000);await h.next(track());assert.equal(h.el('now-playing').hidden,true);
+});
+
+test('a failed native transition cannot block the Spotify preview and theme',async()=>{
+ for(const nativeFailure of ['throw','reject']){
+  const h=setup({nativeFailure});await flush();
+  assert.equal(h.el('now-playing').hidden,false);assert.equal(h.style.get('--ambient'),'rgb(255,0,0)');
+ }
+});
 
 test('dominant color fills the page; circle starts at the album and reaches every corner',async()=>{
  const h=setup();await flush();

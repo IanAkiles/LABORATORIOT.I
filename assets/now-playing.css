@@ -2,6 +2,7 @@
 :root,body,.room{background:var(--ambient,#e6efff);color:var(--page-ink,#102c60)}
 .room{--blue:var(--page-ink,#123eac);--muted:var(--page-muted,#344967)}
 .room:before{display:none}
+.room-caption{display:flex}
 .topbar,footer{border:0}.side{border-color:currentColor}
 .sleeve{--blue:#1555ed;--muted:#536683;color:#102c60}
 .skip{color:#102c60}
