@@ -3,6 +3,31 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import service from './dist/server/index.js';
 const base='https://jam.example',id='a'.repeat(32),originalFetch=globalThis.fetch;
+
+test('Admin form keeps its origin and permits only the Spotify authorization redirect',async()=>{
+ const s=setup(),page=await s.admin('/admin');
+ assert.equal(page.headers.get('referrer-policy'),'strict-origin-when-cross-origin');
+ const csp=page.headers.get('content-security-policy');
+ const formAction=csp.split(';').map(s=>s.trim()).find(s=>s.startsWith('form-action '));
+ assert.equal(formAction,"form-action 'self' https://accounts.spotify.com");
+ assert.match(await page.text(),/action="\/spotify\/connect" method="post"/);
+ const submit=await s.admin('/spotify/connect','POST',null,{'Content-Type':'application/x-www-form-urlencoded'});
+ assert.equal(submit.status,303);
+ assert.equal(new URL(submit.headers.get('location')).origin,'https://accounts.spotify.com');
+ assert.equal(submit.headers.get('referrer-policy'),'no-referrer');
+});
+test('Spotify form still rejects null, missing and foreign origins',async()=>{
+ const s=setup();
+ for(const Origin of ['null','','https://evil.test','https://jam.example.evil.test']){
+  const res=await s.admin('/spotify/connect','POST',null,{Origin});
+  assert.equal(res.status,403);
+  assert.equal(await s.read('spotify/oauth.json'),undefined);
+ }
+ const headers={'oai-authenticated-user-id':'owner','oai-authenticated-user-email':'teacher@example.test'};
+ assert.equal((await s.req('/spotify/connect',{method:'POST',headers})).status,403);
+ assert.equal(await s.read('spotify/oauth.json'),undefined);
+});
+
 const track=(name='Primeira',playing=true)=>({is_playing:playing,currently_playing_type:'track',item:{id:name,name,artists:[{name:'Artista'}],album:{name:'Álbum',images:[{width:640,url:'https://i.scdn.co/image/cover'}]},external_urls:{spotify:'https://open.spotify.com/track/abc'}}});
 function setup(){
  const records=new Map();let version=0;

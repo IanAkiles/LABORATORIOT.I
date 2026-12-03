@@ -51,7 +51,8 @@ export default {
       if (!request.headers.get('oai-authenticated-user-id')) return Response.redirect(url.origin+'/signin-with-chatgpt?return_to=%2Fadmin',302);
       if (!admin) return new Response('Este painel é exclusivo do professor.',{status:403,headers:common});
       if (request.method !== 'GET') return json({error:'Método não permitido.'},405);
-      return new Response(ADMIN_HTML,{headers:{...common,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"}});
+      // Native POST forms need their Origin; allow the resulting Spotify OAuth redirect.
+      return new Response(ADMIN_HTML,{headers:{...common,'Referrer-Policy':'strict-origin-when-cross-origin','Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'self' https://accounts.spotify.com; base-uri 'none'; frame-ancestors 'none'"}});
     }
     if (path === '/assets/qrcode.js' || path === '/assets/admin.js') {
       if (request.method !== 'GET') return json({error:'Método não permitido.'},405);
