@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231555ed'/%3E%3Ccircle cx='32' cy='32' r='13' fill='white'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%231555ed'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./assets/jam.css">
 <link rel="stylesheet" href="./assets/now-playing.css?v=album-wave">
-<link rel="stylesheet" href="./assets/jam-ticket.css?v=holographic-ticket">
+<link rel="stylesheet" href="./assets/jam-pipboy.css?v=pipboy">
 <script src="./jam-config.js" defer></script><script src="./assets/jam.js" defer></script>
 <script src="./assets/now-playing.js?v=album-wave" defer></script>
 </head>
@@ -29,37 +29,55 @@
 <section class="record-station" aria-label="Convite para a Jam">
 <div class="vinyl-scene">
 <div class="record" id="record" aria-hidden="true"><div class="record-label"><span>LAB.TI<br>LADO B</span><i></i><small>FEITO PARA OUVIR JUNTO</small></div></div>
-<!-- From Uiverse.io by dexter-st - https://uiverse.io/dexter-st/slippery-bird-76
-MIT License, Copyright (c) dexter-st -->
-<div class="jam-ticket" id="convite" tabindex="-1" aria-label="Ingresso para a Jam da turma">
-<div class="jam-ticket__notes" aria-hidden="true">♪♪♪♪♪</div>
-<div class="jam-ticket__notes" aria-hidden="true">♪♪♪♪</div>
-<div class="jam-ticket__notes" aria-hidden="true">♪♪♪♪♪</div>
-<div class="jam-ticket__header">JAM PASS<div class="jam-ticket__symbol" aria-hidden="true">✁</div></div>
-<div class="jam-ticket__body">
+<!-- From Uiverse.io by Gidarx - https://uiverse.io/Gidarx/moody-falcon-73
+MIT License, Copyright (c) Gidarx (Gidarx) -->
+<div class="jam-pip-wrapper" id="convite" tabindex="-1" role="group" aria-label="Terminal da Jam">
+<input type="radio" id="jam-pip-tab-qr" name="jam-pip-tabs" aria-label="Convite da Jam" aria-controls="jam-pip-panel-qr" checked>
+<input type="radio" id="jam-pip-tab-guide" name="jam-pip-tabs" aria-label="Como participar" aria-controls="jam-pip-panel-guide">
+<input type="radio" id="jam-pip-tab-radar" name="jam-pip-tabs" aria-label="Radar decorativo" aria-controls="jam-pip-panel-radar">
+<div class="jam-pip-chassis">
+<div class="jam-pip-screw jam-pip-tl" aria-hidden="true"></div><div class="jam-pip-screw jam-pip-tr" aria-hidden="true"></div>
+<div class="jam-pip-screw jam-pip-bl" aria-hidden="true"></div><div class="jam-pip-screw jam-pip-br" aria-hidden="true"></div>
+<div class="jam-pip-crt-screen">
+<div class="jam-pip-screen-glass" aria-hidden="true"></div><div class="jam-pip-scanlines" aria-hidden="true"></div>
+<div class="jam-pip-boot-sequence">
+<div class="jam-pip-top-bar">
+<div class="jam-pip-dynamic-title jam-pip-flicker-text"></div><div class="jam-pip-line jam-pip-flexible" aria-hidden="true"></div>
+<div class="jam-pip-stats-info"><span>LAB <span class="jam-pip-bold">TI</span></span><span>LADO <span class="jam-pip-bold">B</span></span><span class="jam-pip-pulse-icon" aria-hidden="true">⚡</span></div>
+</div>
+<div class="jam-pip-middle-section">
+<div class="jam-pip-tab-content jam-pip-content-stat" id="jam-pip-panel-qr">
 <div class="invite-visual" id="invite-visual">
 <div class="empty-art" id="empty-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 <img id="qr" alt="QR Code do convite atual da Jam" hidden>
 </div>
 <p class="invite-title" id="invite-title">Buscando o convite…</p>
 <p class="invite-detail" id="invite-detail">Só um instante.</p>
-</div>
-<div class="jam-ticket__footer">
 <a class="join" id="join" target="_blank" rel="noopener noreferrer" hidden>Entrar na Jam pelo Spotify</a>
 <button class="retry" id="retry" type="button" hidden>Tentar novamente</button>
 <p class="updated" id="updated"></p>
-<div class="jam-ticket__number">Entrada <span class="jam-ticket__bold">LIVRE</span></div>
-<div class="jam-ticket__barcode" aria-hidden="true"></div>
 </div>
-<div class="jam-ticket__bg jam-ticket__holographic" aria-hidden="true"></div>
-<svg class="jam-ticket__filter" aria-hidden="true" focusable="false" width="0" height="0">
-<defs><filter id="jam-ticket-bump">
-<feTurbulence result="noise" numOctaves="3" baseFrequency="0.7" type="fractalNoise"></feTurbulence>
-<feSpecularLighting in="noise" result="specular" lighting-color="#fffffc" specularExponent="25" specularConstant="0.8" surfaceScale="0.15"><fePointLight z="210" y="100" x="100"></fePointLight></feSpecularLighting>
-<feComposite result="noise2" operator="in" in="specular" in2="SourceGraphic"></feComposite>
-<feBlend mode="screen" in2="noise2" in="SourceGraphic"></feBlend>
-</filter></defs>
-</svg>
+<div class="jam-pip-tab-content jam-pip-content-inv" id="jam-pip-panel-guide">
+<ol class="jam-pip-inventory-list" aria-label="Como entrar na Jam">
+<li><span class="jam-pip-bold" aria-hidden="true">01</span><span class="jam-pip-item-name">Abra a aba JAM para ver o convite atual.</span></li>
+<li class="jam-pip-active-terminal-line"><span class="jam-pip-bold" aria-hidden="true">02</span><span class="jam-pip-item-name">No computador, escaneie o QR. No celular, toque em Entrar na Jam.</span></li>
+<li><span class="jam-pip-bold" aria-hidden="true">03</span><span class="jam-pip-item-name">Siga as instruções do Spotify e adicione sua música à fila.</span></li>
+</ol>
+</div>
+<div class="jam-pip-tab-content jam-pip-content-data" id="jam-pip-panel-radar">
+<div class="jam-pip-radar-container" aria-hidden="true"><span></span><div class="jam-pip-blip"></div></div>
+<div class="jam-pip-radar-text jam-pip-flicker-fast">RADAR DO LAB<br><small>Animação decorativa · música no Spotify</small></div>
+</div>
+</div>
+<div class="jam-pip-bottom-bar">
+<label for="jam-pip-tab-qr" class="jam-pip-nav-item">JAM</label><div class="jam-pip-line jam-pip-flexible" aria-hidden="true"></div>
+<label for="jam-pip-tab-guide" class="jam-pip-nav-item">GUIA</label><div class="jam-pip-line jam-pip-flexible" aria-hidden="true"></div>
+<label for="jam-pip-tab-radar" class="jam-pip-nav-item">RADAR</label><div class="jam-pip-line jam-pip-flexible" aria-hidden="true"></div>
+<div class="jam-pip-radio-visualizer" aria-hidden="true"><div class="jam-pip-bar jam-pip-bar-1"></div><div class="jam-pip-bar jam-pip-bar-2"></div><div class="jam-pip-bar jam-pip-bar-3"></div><div class="jam-pip-bar jam-pip-bar-4"></div></div>
+</div>
+</div>
+</div>
+</div>
 </div>
 </div>
 <div class="shelf" aria-hidden="true"><div class="record-spines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
