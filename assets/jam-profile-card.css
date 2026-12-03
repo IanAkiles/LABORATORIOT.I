@@ -1,0 +1,98 @@
+/* From Uiverse.io by alexmaracinaru - https://uiverse.io/alexmaracinaru/white-octopus-62
+MIT License, Copyright (c) alexmaracinaru (Alex Maracinaru) */
+
+/* Match the existing vinyl diameter at each breakpoint. */
+.vinyl-scene:has(.jam-profile-card) {
+  --jam-disc-size: clamp(260px, 29vw, 400px);
+  min-height: calc(var(--jam-disc-size) + 24px);
+}
+.jam-profile-card {
+  --blue: #bcb8ff;
+  --muted: #fff;
+  --card-gap: clamp(6px, calc(var(--jam-disc-size) * .025), 10px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(var(--jam-disc-size), 100%);
+  min-height: var(--jam-disc-size);
+  padding: 0 16px 10px;
+  background: #3405a3;
+  color: #fff;
+  border-radius: 15px;
+  box-shadow: 1px 5px 60px 0 #100a886b;
+  text-align: center;
+}
+.jam-profile-card__border {
+  width: 60%;
+  height: calc(var(--jam-disc-size) * .03);
+  flex-shrink: 0;
+  margin: 0 auto;
+  background: #6b64f3;
+  border-radius: 0 0 15px 15px;
+}
+.jam-profile-card .invite-visual {
+  width: clamp(128px, calc(var(--jam-disc-size) * .44), 176px);
+  max-width: 100%;
+  min-height: 0;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  margin: calc(var(--card-gap) * 1.5) auto 0;
+  background: #6b64f3;
+  border: 0;
+  border-radius: 15px;
+}
+.jam-profile-card .invite-visual img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1;
+  background: #fff;
+  object-fit: contain;
+}
+.jam-profile-card .empty-art { height: 90px; }
+.jam-profile-card .empty-art span { width: 9px; background: #dad7ff; }
+.jam-profile-card .empty-art span:nth-child(3) { background: #fff; }
+.jam-profile-card .invite-title {
+  margin: var(--card-gap) 0 0;
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: normal;
+  color: #fff;
+}
+.jam-profile-card .invite-detail {
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 400;
+  color: #fff;
+}
+.jam-profile-card__actions { width: 100%; margin-top: auto; padding-top: var(--card-gap); }
+.jam-profile-card .join, .jam-profile-card .retry {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 8px 25px;
+  border: none;
+  border-radius: 8px;
+  background: #6b64f3;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-decoration: none;
+}
+.jam-profile-card .join:hover, .jam-profile-card .retry:hover { background: #534bf3; }
+.jam-profile-card .updated { margin: 4px 0 0; min-height: 12px; color: #fff; font-size: 10px; line-height: 1.2; }
+.jam-profile-card :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 900px) {
+  .vinyl-scene:has(.jam-profile-card) { --jam-disc-size: 290px; }
+  .jam-profile-card .join, .jam-profile-card .retry { padding-inline: 14px; }
+}
+@media (max-width: 680px) {
+  .vinyl-scene:has(.jam-profile-card) { --jam-disc-size: 270px; }
+  .jam-profile-card .invite-title { font-size: 15px; }
+  .jam-profile-card .invite-detail { font-size: 11px; }
+}
