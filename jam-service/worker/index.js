@@ -41,6 +41,7 @@ export default {
     const url = new URL(request.url), path = url.pathname;
     const cors = {'Access-Control-Allow-Origin':'https://ianakiles.github.io','Vary':'Origin'};
     const admin = isAdmin(request,env);
+    if(path.startsWith('/spotify/')||path==='/api/admin/spotify'||path==='/api/now-playing')return spotifyRoute(request,env);
     if (path === '/api/health' && request.method === 'GET') return json({ok:!!env.BUCKET,adminConfigured:!!env.JAM_ADMIN_EMAIL});
     if (path === '/api/jam' && request.method === 'GET') {
       try { const obj = await env.BUCKET.get(KEY);const data = obj ? await obj.json() : empty(); return json({...data,revision:obj?.etag || ''},200,cors); }

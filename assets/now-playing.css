@@ -1,0 +1,14 @@
+/* A cor vem da capa; texto e QR mantêm contraste fixo. */
+.room{background:linear-gradient(115deg,#fff 0%,#ffffffc9 42%,#ffffff0d 100%);background-color:var(--ambient,#e6efff);transition:background-color 1.4s ease}
+.now-playing{display:flex;align-items:center;gap:22px;margin-top:34px;max-width:460px;min-height:144px}
+.album-link{display:block;flex:0 0 144px;line-height:0}
+.album-art{width:144px;height:144px;object-fit:contain;border-radius:8px;box-shadow:0 12px 28px #102c6026;background:#fff}
+.track-info{min-width:0}.track-state{font-size:11px;font-weight:750;letter-spacing:1.5px;color:#315680;margin:0 0 10px}
+.track-name{font-size:21px;line-height:1.25;letter-spacing:-.5px;margin:0 0 7px;overflow-wrap:anywhere}
+.track-artists{font-size:14px;line-height:1.5;margin:0;color:#304e72}
+.album-name{font-size:12px;line-height:1.4;margin:5px 0 10px;color:#536683;overflow-wrap:anywhere}
+.spotify-credit{display:inline-flex;align-items:center;gap:8px;font-size:12px;text-decoration:none;color:#102c60}
+.spotify-logo{width:82px;height:25px;object-fit:contain}
+@media(max-width:900px){.now-playing{gap:16px}.album-link{flex-basis:112px}.album-art{width:112px;height:112px}.track-name{font-size:18px}}
+@media(max-width:680px){.now-playing{margin-top:24px;min-height:112px}.album-art{border-radius:4px}.track-name{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.room{transition:none}}

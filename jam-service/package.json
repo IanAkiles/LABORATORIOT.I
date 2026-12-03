@@ -1,1 +1,1 @@
-{"name":"laboratorio-jam-service","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test test.mjs"}}
+{"name":"laboratorio-jam-service","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test test.mjs spotify.test.mjs"}}

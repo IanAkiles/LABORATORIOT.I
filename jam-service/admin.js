@@ -76,3 +76,54 @@
   window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
   read();
 })();
+
+(() => {
+ const el=id=>document.getElementById(id);let savedId='',connected=false,ready=false;
+ function feedback(text,error=false){el('spotify-feedback').textContent=text;el('spotify-feedback').className='feedback '+(error?'error':'');}
+ function sync(){
+  el('spotify-client-id').disabled=!ready;el('spotify-save').disabled=!ready;
+  el('spotify-connect-button').disabled=!ready||!savedId||el('spotify-client-id').value.trim()!==savedId;
+  el('spotify-connect-button').textContent=connected?'Reconectar Spotify':'Conectar Spotify e mostrar capa';
+  el('spotify-disconnect').hidden=!connected;el('spotify-disconnect').disabled=!ready;
+  el('spotify-state').textContent=connected?'Spotify conectado':savedId?'Pronto para conectar':'Configure o aplicativo abaixo';
+  el('spotify-setup').open=!savedId;
+ }
+ async function read(){
+  try{
+   const res=await fetch('/api/admin/spotify',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+   if(!res.ok)throw Error('Não foi possível carregar a conexão. Recarregue o painel.');
+   const data=await res.json();savedId=data.clientId;connected=data.connected;
+   el('spotify-client-id').value=savedId;el('spotify-redirect').textContent=data.redirectUri;ready=true;sync();
+   const result=new URL(location.href).searchParams.get('spotify');
+   const messages={connected:'Conectado! Publique o convite da Jam e coloque uma música para tocar.',configure:'Salve o Client ID antes de conectar.',expired:'Esta autorização expirou ou a configuração mudou. Conecte novamente.',cancelled:'Autorização cancelada. Você pode tentar novamente.',failed:'O Spotify não autorizou a conexão. Confira a Redirect URI e tente novamente.'};
+   if(result&&messages[result])feedback(messages[result],!['connected','cancelled'].includes(result));
+   else if(data.reconnect)feedback('O Spotify pediu uma nova autorização. Clique em Conectar Spotify.',true);
+  }catch(e){feedback(e.message,true);}
+ }
+ el('spotify-client-id').addEventListener('input',sync);
+ el('spotify-config').addEventListener('submit',async e=>{
+  e.preventDefault();if(!ready)return;
+  const clientId=el('spotify-client-id').value.trim();ready=false;sync();
+  try{
+   const res=await fetch('/api/admin/spotify',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientId}),signal:AbortSignal.timeout(10000)});
+   const data=await res.json();if(!res.ok)throw Error(data.error||'Não foi possível salvar.');
+   savedId=data.clientId;connected=data.connected;feedback('Configuração salva. Agora conecte seu Spotify.');
+  }catch(e){feedback(e.message,true);}
+  finally{ready=true;sync();}
+ });
+ el('spotify-connect').addEventListener('submit',e=>{
+  if(!ready||el('spotify-client-id').value.trim()!==savedId){e.preventDefault();return;}
+  ready=false;sync();feedback('Abrindo a autorização do Spotify…');
+ });
+ el('spotify-disconnect').onclick=async()=>{
+  if(!ready)return;ready=false;sync();
+  try{
+   const res=await fetch('/api/admin/spotify',{method:'DELETE',signal:AbortSignal.timeout(10000)});
+   const data=await res.json();if(!res.ok)throw Error(data.error||'Não foi possível desconectar.');
+   connected=false;feedback('Desconectado. A sala deixará de mostrar sua música.');
+  }catch(e){feedback(e.message,true);}
+  finally{ready=true;sync();}
+ };
+ read();
+})();
+
