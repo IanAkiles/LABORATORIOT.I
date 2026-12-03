@@ -1,0 +1,134 @@
+/* From Uiverse.io by dexter-st - https://uiverse.io/dexter-st/slippery-bird-76
+MIT License, Copyright (c) dexter-st */
+
+.jam-ticket {
+  --width: 320px;
+  --height: 540px;
+  --perforation-size: 12px;
+  --cutouts-adjust: 70px;
+  --blue: #1555ed;
+  --muted: #161616;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: "header" "body" "footer";
+  gap: 1rem;
+  width: min(var(--width), 80%);
+  min-height: var(--height);
+  padding: var(--perforation-size) 0;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  color: #000;
+  user-select: none;
+  overflow: hidden;
+  filter: drop-shadow(0 2px 1px #00000025) drop-shadow(0 4px 3px #00000025)
+    drop-shadow(0 10px 9px #00000025) drop-shadow(0 20px 20px #00000025)
+    drop-shadow(0 40px 40px #00000025);
+  animation: jam-ticket-hover 3s ease infinite;
+  will-change: transform, filter;
+}
+@keyframes jam-ticket-hover {
+  50% {
+    filter: drop-shadow(0 4px 3px #00000015) drop-shadow(0 6px 6px #00000015)
+      drop-shadow(0 16px 14px #00000015) drop-shadow(0 30px 28px #00000015)
+      drop-shadow(0 60px 60px #00000015);
+    transform: translateY(-7px) scale(1.02);
+  }
+}
+.jam-ticket__filter { position: absolute; pointer-events: none; }
+.jam-ticket__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-color: #fff;
+  filter: url(#jam-ticket-bump);
+  mask:
+    radial-gradient(circle at 50% 0, #fff0 calc(var(--perforation-size) - 5px), #000 calc(var(--perforation-size) - 4px)),
+    radial-gradient(circle at 50% 100%, #fff0 calc(var(--perforation-size) - 5px), #000 calc(var(--perforation-size) - 4px)),
+    radial-gradient(circle 8px at left center, #000 98%, #0000 100%),
+    radial-gradient(circle 8px at right center, #000 98%, #0000 100%),
+    repeating-linear-gradient(90deg, #000 10px, #000 15px, #0000 16px, #0000 24px);
+  mask-repeat: repeat-x, repeat-x, no-repeat, no-repeat, repeat-x;
+  mask-size: calc(var(--perforation-size) * 2) 100%, calc(var(--perforation-size) * 2) 100%, 16px 16px, 16px 16px, 10px 2px;
+  mask-position: calc(.5 * var(--perforation-size)) top, calc(.5 * var(--perforation-size)) bottom, left var(--cutouts-adjust), right var(--cutouts-adjust), 0 calc(var(--cutouts-adjust) + 7px);
+  mask-composite: intersect, exclude, add, add;
+}
+.jam-ticket__holographic {
+  background-image: linear-gradient(to bottom, #fe58, 90%, #0002),
+    conic-gradient(at 60% 50%, #ccc, #ff6bfe, #00f9f8, #ddd, #0081fd, #eef0bc, #0081fd, #ff6bfe, #0002, #0081fd, #ddd, #01fefb, #ccc);
+}
+.jam-ticket__holographic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 70% 20%, #f0f, #0000),
+    repeating-radial-gradient(circle at 30% 80%, #fff, #f4a 48px, #eeeeee 150px);
+  mix-blend-mode: color-burn;
+}
+.jam-ticket__holographic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, #f205, #f00, #0f0, #f205);
+  mix-blend-mode: difference;
+  animation: jam-ticket-bg-pos 3s ease-in-out infinite alternate;
+  background-position: 0 0;
+  background-size: 100% 300%;
+  background-repeat: repeat;
+}
+@keyframes jam-ticket-bg-pos { to { background-position: 0 500px; } }
+.jam-ticket__header {
+  position: relative;
+  grid-area: header;
+  margin: 0 8px;
+  text-align: center;
+  z-index: 1;
+  font-family: "Impact", sans-serif;
+  font-size: 2.75rem;
+  line-height: 1.15;
+  letter-spacing: 2px;
+  color: #ffffff9f;
+  text-shadow: 0 0 0 #000;
+  -webkit-text-stroke: #fff .5px;
+  mix-blend-mode: difference;
+}
+.jam-ticket__body { grid-area: body; margin: 0 1em; padding: .5em; font-weight: 200; z-index: 1; min-width: 0; }
+.jam-ticket__footer { grid-area: footer; z-index: 1; margin: 0 1em 1em; min-width: 0; }
+.jam-ticket__number { margin-bottom: .75rem; text-align: center; border-radius: 999px 0; color: #000; font-weight: 200; }
+.jam-ticket__bold { font-weight: 600; }
+.jam-ticket__barcode {
+  margin: 0 auto;
+  width: 0;
+  height: 32px;
+  box-shadow:
+    0px 0 0 1px #000, 5px 0 0 1px #000, 7px 0 0 1px #000,
+    11px 0 0 1px #000, 15px 0 0 1px #000, 16px 0 0 1px #000,
+    22px 0 0 1px #000, 27px 0 0 1px #000, 30px 0 0 1px #000,
+    35px 0 0 1px #000, 36px 0 0 1px #000, 39px 0 0 1px #000,
+    43px 0 0 1px #000, 47px 0 0 1px #000, 50px 0 0 1px #000,
+    55px 0 0 1px #000, 59px 0 0 1px #000, 60px 0 0 1px #000,
+    64px 0 0 1px #000, 69px 0 0 1px #000, 70px 0 0 1px #000,
+    74px 0 0 1px #000;
+  transform: translateX(-37px);
+}
+.jam-ticket__symbol { position: absolute; top: 1.3em; right: 0; rotate: 185deg; font-size: 1.1em; color: #fff; line-height: .5; opacity: .2; }
+.jam-ticket__notes { position: absolute; inset: 0; overflow: hidden; font-size: 5rem; color: #e7e7e7; mix-blend-mode: color-burn; transform: translateY(20%); z-index: 1; pointer-events: none; }
+.jam-ticket__notes:nth-child(2) { transform: translateY(40%); }
+.jam-ticket__notes:nth-child(3) { transform: translateY(60%); }
+
+/* Keep the QR's white quiet zone clear of the holographic effects. */
+.jam-ticket .invite-visual { background: #fff; border: 0; min-height: 190px; }
+.jam-ticket .invite-visual img { width: 100%; max-width: 228px; height: auto; aspect-ratio: 1; background: #fff; }
+.jam-ticket .invite-title { font-size: 18px; }
+.jam-ticket .invite-detail { margin-bottom: 0; }
+.jam-ticket .updated { margin-bottom: 12px; }
+.paused .jam-ticket, .paused .jam-ticket__holographic::after { animation-play-state: paused; }
+@media (max-width: 900px) { .jam-ticket__header { font-size: 2rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .jam-ticket, .jam-ticket__holographic::after { animation: none; will-change: auto; }
+}
