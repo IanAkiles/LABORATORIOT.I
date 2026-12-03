@@ -1,58 +1,97 @@
 (() => {
  const el=id=>document.getElementById(id),panel=el('now-playing'),art=el('album-art');
- let busy=false,trackKey='',generation=0;
+ const root=document.documentElement,fallback=[230,239,255];
+ let busy=false,trackKey='',shownKey='',generation=0,latest=null,transition=null;
  function reset(status){
-  generation++;trackKey='';panel.hidden=true;art.removeAttribute('src');
-  el('room-caption').hidden=false;document.documentElement.style.removeProperty('--ambient');
+  generation++;trackKey=shownKey='';latest=null;transition?.skipTransition();
+  panel.hidden=true;art.hidden=true;art.removeAttribute('src');
+  el('room-caption').hidden=false;
+  ['--ambient','--page-ink','--page-muted'].forEach(name=>root.style.removeProperty(name));
   el('caption-detail').textContent=status==='idle'?'Quando a música começar, a capa aparece aqui.':'Tecnologia também tem seu lado B.';
  }
- function pastel(pixels){
+ function dominant(pixels){
   const bins=new Map();
   for(let i=0;i<pixels.length;i+=4){
    if(pixels[i+3]<220)continue;
    const r=pixels[i],g=pixels[i+1],b=pixels[i+2],max=Math.max(r,g,b),min=Math.min(r,g,b);
-   if(max<35||min>235)continue;
    const key=[r>>5,g>>5,b>>5].join(',');
    const bucket=bins.get(key)||{n:0,r:0,g:0,b:0,score:0};
-   bucket.n++;bucket.r+=r;bucket.g+=g;bucket.b+=b;bucket.score+=1+(max-min)/128;bins.set(key,bucket);
+   bucket.n++;bucket.r+=r;bucket.g+=g;bucket.b+=b;bucket.score+=1+(max-min)/1020;bins.set(key,bucket);
   }
   const chosen=[...bins.values()].sort((a,b)=>b.score-a.score)[0];
-  return chosen?[chosen.r,chosen.g,chosen.b].map(v=>Math.round(190+v/chosen.n*65/255)):[230,239,255];
+  return chosen?[chosen.r,chosen.g,chosen.b].map(v=>Math.round(v/chosen.n)):fallback;
+ }
+ function theme(color){
+  const linear=color.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});
+  const luminance=linear[0]*.2126+linear[1]*.7152+linear[2]*.0722;
+  const lightInk=luminance<.179,ink=lightInk?'#fff':'#000';
+  root.style.setProperty('--ambient','rgb('+color.join(',')+')');
+  root.style.setProperty('--page-ink',ink);root.style.setProperty('--page-muted',ink);
+  el('spotify-logo').src=lightInk?'./assets/spotify-logo-white.svg':'./assets/spotify-logo.svg';
+ }
+ function reveal(update,version){
+  const apply=()=>{
+   if(version!==generation)return;
+   update();
+   const box=art.getBoundingClientRect(),w=window.innerWidth,h=window.innerHeight;
+   const x=Math.max(0,Math.min(w,box.width?box.left+box.width/2:w/2));
+   const y=Math.max(0,Math.min(h,box.height?box.top+box.height/2:h/2));
+   root.style.setProperty('--reveal-x',x+'px');root.style.setProperty('--reveal-y',y+'px');
+   root.style.setProperty('--reveal-radius',Math.ceil(Math.hypot(Math.max(x,w-x),Math.max(y,h-y)))+'px');
+  };
+  // shortcut: older browsers change instantly; the circular reveal uses native View Transitions.
+  if(!document.startViewTransition||window.matchMedia('(prefers-reduced-motion: reduce)').matches){apply();return;}
+  transition?.skipTransition();
+  const active=document.startViewTransition(apply);transition=active;
+  active.ready.catch(()=>{});
+  active.finished.then(()=>{if(transition===active)transition=null;},()=>{if(transition===active)transition=null;});
  }
  function link(value,host,prefix){try{const u=new URL(value);return u.protocol==='https:'&&u.hostname===host&&!u.username&&!u.password&&!u.port&&u.pathname.startsWith(prefix)?u.href:null;}catch{return null;}}
+ function metadata(data){
+  const t=data.track;
+  panel.hidden=false;el('room-caption').hidden=true;
+  el('track-state').textContent=data.status==='playing'?'TOCANDO AGORA':'MÚSICA PAUSADA';
+  el('track-name').textContent=t.name;el('track-artists').textContent=t.artists;el('album-name').textContent=t.album;
+  el('track-link').href=t.url;el('album-link').href=t.url;
+ }
  function render(data){
   if(!['playing','paused'].includes(data.status)||!data.track){reset(data.status);return;}
   const t=data.track,url=link(t.url,'open.spotify.com','/track/');
   if(!url){reset();return;}
-  panel.hidden=false;el('room-caption').hidden=true;
-  el('track-state').textContent=data.status==='playing'?'TOCANDO AGORA':'MÚSICA PAUSADA';
-  el('track-name').textContent=t.name;el('track-artists').textContent=t.artists;el('album-name').textContent=t.album;
-  el('track-link').href=url;el('album-link').href=url;
+  latest=data;
   const nextKey=t.id+':'+t.image;
-  if(nextKey===trackKey)return;
+  if(nextKey===trackKey){if(shownKey===trackKey)metadata(data);return;}
   trackKey=nextKey;const version=++generation;
-  document.documentElement.style.removeProperty('--ambient');art.hidden=true;art.removeAttribute('src');
+  transition?.skipTransition();
   const imageUrl=link(t.image,'i.scdn.co','/image/');
-  if(!imageUrl)return;
+  const show=(color,src)=>{
+   if(version!==generation)return;
+   reveal(()=>{
+    metadata(latest);shownKey=nextKey;theme(color);
+    art.hidden=!src;
+    if(src){art.src=src;art.alt='Capa do álbum '+latest.track.album;}else art.removeAttribute('src');
+   },version);
+  };
+  if(!imageUrl){show(fallback,null);return;}
   const probe=new Image();probe.crossOrigin='anonymous';probe.referrerPolicy='no-referrer';
   probe.onload=()=>{
    if(version!==generation)return;
-   art.src=imageUrl;art.alt='Capa do álbum '+t.album;art.hidden=false;
+   let color=fallback;
    try{
     const canvas=document.createElement('canvas');canvas.width=canvas.height=24;
     const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(probe,0,0,24,24);
-    const color=pastel(ctx.getImageData(0,0,24,24).data);
-    document.documentElement.style.setProperty('--ambient','rgb('+color.join(',')+')');
+    color=dominant(ctx.getImageData(0,0,24,24).data);
    }catch{}
+   show(color,imageUrl);
   };
   probe.onerror=()=>{
    if(version!==generation)return;
-   // shortcut: if artwork CORS is unavailable, keep its original display and the blue theme.
-   art.src=imageUrl;art.alt='Capa do álbum '+t.album;art.hidden=false;
+   // Without CORS, display the original artwork with the default blue theme.
+   show(fallback,imageUrl);
   };
   probe.src=imageUrl;
  }
- art.addEventListener('error',()=>{art.hidden=true;document.documentElement.style.removeProperty('--ambient');});
+ art.addEventListener('error',()=>{art.hidden=true;theme(fallback);});
  async function refresh(){
   if(busy||document.hidden||!window.JAM_API_ORIGIN)return;
   busy=true;

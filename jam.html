@@ -6,9 +6,9 @@
 <title>Jam do Laboratório · Lado B</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231555ed'/%3E%3Ccircle cx='32' cy='32' r='13' fill='white'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%231555ed'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./assets/jam.css">
-<link rel="stylesheet" href="./assets/now-playing.css?v=full-screen">
+<link rel="stylesheet" href="./assets/now-playing.css?v=album-wave">
 <script src="./jam-config.js" defer></script><script src="./assets/jam.js" defer></script>
-<script src="./assets/now-playing.js" defer></script>
+<script src="./assets/now-playing.js?v=album-wave" defer></script>
 </head>
 <body>
 <a class="skip" href="#convite">Ir para o convite</a>
@@ -22,7 +22,7 @@
 <div class="room-caption" id="room-caption"><span class="tiny-record" aria-hidden="true"></span><span>Jam do Laboratório<br><small id="caption-detail">Tecnologia também tem seu lado B.</small></span></div>
 <section class="now-playing" id="now-playing" aria-label="Música atual do professor" hidden>
 <a class="album-link" id="album-link" target="_blank" rel="noopener noreferrer"><img class="album-art" id="album-art" alt="Capa do álbum" width="144" height="144" referrerpolicy="no-referrer" hidden></a>
-<div class="track-info"><p class="track-state" id="track-state"></p><h2 class="track-name" id="track-name"></h2><p class="track-artists" id="track-artists"></p><p class="album-name" id="album-name"></p><a class="spotify-credit" id="track-link" target="_blank" rel="noopener noreferrer"><img class="spotify-logo" src="./assets/spotify-logo.svg" alt="Spotify" width="82" height="25"><span>Abrir música</span></a></div>
+<div class="track-info"><p class="track-state" id="track-state"></p><h2 class="track-name" id="track-name"></h2><p class="track-artists" id="track-artists"></p><p class="album-name" id="album-name"></p><a class="spotify-credit" id="track-link" target="_blank" rel="noopener noreferrer"><img id="spotify-logo" class="spotify-logo" src="./assets/spotify-logo.svg" alt="Spotify" width="82" height="25"><span>Abrir música</span></a></div>
 </section>
 </section>
 <section class="record-station" aria-label="Convite para a Jam">
