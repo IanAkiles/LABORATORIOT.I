@@ -26,6 +26,7 @@ footer{margin-top:25px;padding:21px 0 24px;border-top:1px solid var(--line);disp
 @media(max-width:950px){.shell{padding:0 26px}.cards{grid-template-columns:repeat(2,1fr)}.card{display:grid;grid-template-columns:56px 1fr;column-gap:18px}.card-art{grid-row:1/5;height:auto;margin:0;align-items:flex-start;padding-top:4px}.open{grid-column:2;text-align:left;padding:11px 13px}.hero{min-height:350px}h1{font-size:34px}}
 @media(max-width:600px){.shell{padding:0 18px}header{height:68px}.logo small{display:none}.header-actions{gap:14px}.header-link{font-size:13px}.hero{min-height:305px;padding-top:23px}h1{font-size:29px;letter-spacing:-1.1px}h1 span{display:block}.eyebrow{font-size:11px;margin-bottom:10px}.intro{font-size:15px}.cards{grid-template-columns:1fr;gap:13px}.card{padding:20px;grid-template-columns:48px 1fr;column-gap:14px}.card-art svg{width:46px;height:46px}.category{font-size:11px}.card h3{font-size:21px}.description{margin-bottom:15px}.section-head{gap:9px;margin-bottom:15px}.section-head h2{font-size:22px}.section-head p{font-size:14px}.count{font-size:12px;padding:7px 9px}.tip{align-items:flex-start;font-size:13px;line-height:1.5}footer{font-size:12px;line-height:1.5;flex-direction:column;gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.card:hover{transform:none}}
+.secret-jam{position:absolute;right:clamp(12px,17vw,210px);bottom:28px;display:grid;place-items:center;width:48px;height:48px;border:1px solid #b8cdf5;border-radius:50%;background:#ffffffd9;color:#1555ed;text-decoration:none;box-shadow:0 5px 18px #1555ed12;transition:transform .2s,background .2s}.secret-jam:hover{transform:rotate(25deg);background:#e4eeff}.secret-jam svg{width:31px;height:31px}@media(max-width:600px){.secret-jam{right:8px;bottom:22px}}@media(prefers-reduced-motion:reduce){.secret-jam{transition:none}}
 </style>
 </head>
 <body>
@@ -38,6 +39,7 @@ LAB.TI <small>Espaço do aluno</small></div><div class="header-actions"><a class
 <main>
 <section class="hero" aria-labelledby="titulo">
 <div><p class="eyebrow">Seu próximo clique ensina.</p><h1 id="titulo">LABORATÓRIO D T.I <span>E NIVELAMENTO</span></h1><p class="intro">Escolha uma atividade abaixo e bora praticar.</p></div>
+<a class="secret-jam" href="./jam.html" aria-label="Descobrir a sala secreta da Jam" title="O laboratório tem um lado B"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.8"/><circle cx="20" cy="20" r="7" stroke="currentColor" stroke-width="1.8"/><circle cx="20" cy="20" r="2.3" fill="currentColor"/><path d="M10 18a10 10 0 0 1 8-8m4 20a10 10 0 0 0 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
 </section>
 <section id="atividades" aria-labelledby="atividades-titulo">
 <div class="section-head"><div><h2 id="atividades-titulo">Qual vai ser a de hoje?</h2><p>Quatro caminhos para aprender fazendo.</p></div><span class="count">4 atividades</span></div>
@@ -134,4 +136,5 @@ LAB.TI <small>Espaço do aluno</small></div><div class="header-actions"><a class
 </script>
 </body>
 </html>
+
 

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1555ed"><meta name="description" content="O lado B do laboratório. Entre na Jam da turma pelo Spotify.">
+<title>Jam do Laboratório · Lado B</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231555ed'/%3E%3Ccircle cx='32' cy='32' r='13' fill='white'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%231555ed'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/jam.css">
+<script src="./jam-config.js" defer></script><script src="./assets/jam.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#convite">Ir para o convite</a>
+<div class="room">
+<header class="topbar"><a class="brand" href="./laboratorio-ti.html"><span class="brand-disc" aria-hidden="true"></span> LAB.TI <span class="side">LADO B</span></a><a class="back" href="./laboratorio-ti.html">Voltar às atividades</a></header>
+<main>
+<section class="intro" aria-labelledby="titulo">
+<p class="eyebrow">VOCÊ ENCONTROU A SALA SECRETA</p>
+<h1 id="titulo">Uma pausa.<br>O mesmo <em>ritmo.</em></h1>
+<p class="lead">A trilha da nossa turma começa aqui.<br>Entre na Jam e coloque sua música na fila.</p>
+<div class="room-caption"><span class="tiny-record" aria-hidden="true"></span><span>Jam do Laboratório<br><small>Tecnologia também tem seu lado B.</small></span></div>
+</section>
+<section class="record-station" aria-label="Convite para a Jam">
+<div class="vinyl-scene">
+<div class="record" id="record" aria-hidden="true"><div class="record-label"><span>LAB.TI<br>LADO B</span><i></i><small>FEITO PARA OUVIR JUNTO</small></div></div>
+<div class="sleeve" id="convite" tabindex="-1">
+<div class="sleeve-heading"><span>JAM DA TURMA</span><span class="record-mark" aria-hidden="true">◉</span></div>
+<div class="invite-visual" id="invite-visual">
+<div class="empty-art" id="empty-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<img id="qr" alt="QR Code do convite atual da Jam" hidden>
+</div>
+<p class="invite-title" id="invite-title">Buscando o convite…</p>
+<p class="invite-detail" id="invite-detail">Só um instante.</p>
+<a class="join" id="join" target="_blank" rel="noopener noreferrer" hidden>Entrar na Jam pelo Spotify</a>
+<button class="retry" id="retry" type="button" hidden>Tentar novamente</button>
+<p class="updated" id="updated"></p>
+</div>
+</div>
+<div class="shelf" aria-hidden="true"><div class="record-spines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="station-controls"><button id="motion" type="button" aria-pressed="false">Pausar vinil</button><span>Animação visual · música no Spotify</span></div>
+</section>
+</main>
+<footer><span>LABORATÓRIO D T.I E NIVELAMENTO</span><span>Escaneie na tela. No celular, toque no botão.</span></footer>
+<p class="sr-only" id="status" role="status" aria-live="polite"></p>
+</div>
+</body>
+</html>
