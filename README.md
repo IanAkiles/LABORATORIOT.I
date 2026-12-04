@@ -17,6 +17,8 @@ Painel do professor: https://laboratorio-ti-nivelamento-ian.akilesian424.chatgpt
 
 O novo convite aparece ao abrir a sala. Páginas já abertas conferem atualizações a cada 30 segundos. O laboratório não exige conta dos alunos; a participação na Jam segue as regras e o login do Spotify.
 
+Na sala Lado B, escaneie o QR da capa de vinil ou toque em **Entrar no Spotify** no celular. Na página do laboratório, pressione `Tab` e use **Ir direto às atividades** para pular o cabeçalho.
+
 ## Capa do álbum e cores automáticas
 
 No painel do professor, clique em **Conectar Spotify e mostrar capa**. Autorize a leitura da música atual. Com um convite publicado, a sala exibe capa, faixa e artista e colore suavemente o fundo com uma cor da capa. O QR permanece branco e legível.
