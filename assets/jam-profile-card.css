@@ -1,98 +1,195 @@
-/* From Uiverse.io by alexmaracinaru - https://uiverse.io/alexmaracinaru/white-octopus-62
-MIT License, Copyright (c) alexmaracinaru (Alex Maracinaru) */
-
-/* Match the existing vinyl diameter at each breakpoint. */
+/* Previous card based on Uiverse.io by alexmaracinaru:
+   https://uiverse.io/alexmaracinaru/white-octopus-62
+   MIT License, Copyright (c) alexmaracinaru (Alex Maracinaru). */
 .vinyl-scene:has(.jam-profile-card) {
-  --jam-disc-size: clamp(260px, 29vw, 400px);
-  min-height: calc(var(--jam-disc-size) + 24px);
+  min-height: 0;
+  padding-bottom: 4px;
 }
 .jam-profile-card {
-  --blue: #bcb8ff;
-  --muted: #fff;
-  --card-gap: clamp(6px, calc(var(--jam-disc-size) * .025), 10px);
+  --sleeve-ink: #eef3fc;
+  --sleeve-muted: #bed0e5;
+  --sleeve-blue: #1555ed;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: min(var(--jam-disc-size), 100%);
-  min-height: var(--jam-disc-size);
-  padding: 0 16px 10px;
-  background: #3405a3;
-  color: #fff;
-  border-radius: 15px;
-  box-shadow: 1px 5px 60px 0 #100a886b;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  gap: 11px;
+  width: min(370px, 90%);
+  aspect-ratio: 1;
+  padding: clamp(13px, 2vw, 21px);
+  color: var(--sleeve-ink);
+  background:
+    repeating-linear-gradient(94deg, #fff0 0 3px, #ffffff06 4px, #fff0 5px 8px),
+    linear-gradient(146deg, #28313f 0%, #171d27 57%, #10161f 100%);
+  border: 1px solid #384455;
+  border-radius: 5px;
+  box-shadow: 0 15px 32px #1426444d, inset 4px 0 #ffffff0c;
   text-align: center;
 }
-.jam-profile-card__border {
-  width: 60%;
-  height: calc(var(--jam-disc-size) * .03);
-  flex-shrink: 0;
-  margin: 0 auto;
-  background: #6b64f3;
-  border-radius: 0 0 15px 15px;
+.jam-sleeve__label {
+  grid-row: 1;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .12em;
+  line-height: 1.2;
+  text-align: left;
+}
+.jam-sleeve__stamp {
+  padding: 7px 9px;
+  background: var(--sleeve-blue);
+  border: 1px solid #80a7ff;
+  color: #fff;
+  white-space: nowrap;
+  transform: rotate(-3deg);
 }
 .jam-profile-card .invite-visual {
-  width: clamp(128px, calc(var(--jam-disc-size) * .44), 176px);
-  max-width: 100%;
+  grid-row: 2;
+  align-self: center;
+  width: min(100%, clamp(172px, 20vw, 224px));
   min-height: 0;
   aspect-ratio: 1;
-  flex-shrink: 0;
-  margin: calc(var(--card-gap) * 1.5) auto 0;
-  background: #6b64f3;
+  padding: clamp(12px, 1.5vw, 16px);
   border: 0;
-  border-radius: 15px;
+  border-radius: 2px;
+  background: #fff;
 }
 .jam-profile-card .invite-visual img {
+  display: block;
   width: 100%;
-  max-width: none;
   height: auto;
+  max-width: none;
   aspect-ratio: 1;
-  background: #fff;
   object-fit: contain;
 }
-.jam-profile-card .empty-art { height: 90px; }
-.jam-profile-card .empty-art span { width: 9px; background: #dad7ff; }
-.jam-profile-card .empty-art span:nth-child(3) { background: #fff; }
+.jam-profile-card .empty-art span { background: #afc4e9; }
+.jam-profile-card .empty-art span:nth-child(3) { background: var(--sleeve-blue); }
 .jam-profile-card .invite-title {
-  margin: var(--card-gap) 0 0;
-  font-size: 16px;
+  margin: 0;
+  font-size: 17px;
   line-height: 1.2;
-  font-weight: 600;
-  letter-spacing: normal;
-  color: #fff;
 }
 .jam-profile-card .invite-detail {
-  margin: 3px 0 0;
-  font-size: 12px;
-  line-height: 1.35;
-  font-weight: 400;
-  color: #fff;
+  margin: -5px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--sleeve-muted);
 }
-.jam-profile-card__actions { width: 100%; margin-top: auto; padding-top: var(--card-gap); }
-.jam-profile-card .join, .jam-profile-card .retry {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 8px 25px;
-  border: none;
-  border-radius: 8px;
-  background: #6b64f3;
+.jam-profile-card:has(#qr:not([hidden])) .invite-title,
+.jam-profile-card:has(#qr:not([hidden])) .invite-detail { display: none; }
+.jam-profile-card__actions { width: 100%; }
+.jam-profile-card .join,
+.jam-profile-card .retry {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 10px;
+  border: 1px solid #80a7ff;
+  border-radius: 4px;
   color: #fff;
-  font-size: 13px;
+  background: var(--sleeve-blue);
+  font-size: 15px;
+  font-weight: 700;
+}
+.jam-profile-card .join:hover,
+.jam-profile-card .retry:hover { background: #1249cf; }
+.jam-profile-card :focus-visible { outline-color: #a7c5ff; }
+.jam-profile-card .updated {
+  margin: 0;
+  min-height: 0;
+  color: var(--sleeve-muted);
+  font-size: 11px;
   line-height: 1.2;
-  font-weight: 600;
-  text-decoration: none;
 }
-.jam-profile-card .join:hover, .jam-profile-card .retry:hover { background: #534bf3; }
-.jam-profile-card .updated { margin: 4px 0 0; min-height: 12px; color: #fff; font-size: 10px; line-height: 1.2; }
-.jam-profile-card :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.jam-profile-card .updated:empty { display: none; }
+@media (max-width: 680px) {
+  .jam-profile-card {
+    width: min(330px, 94%);
+    aspect-ratio: auto;
+  }
+  .jam-profile-card .invite-visual { width: min(100%, 200px); }
+}
+
+/* The sketch: a square sleeve covers the left half of the record.
+   Both share a top edge, a bottom edge, and the same height. */
+.record-station { container-type: inline-size; }
+.vinyl-scene:has(.jam-profile-card) {
+  --stock-size: clamp(260px, 29vw, 400px);
+  --pair-offset: 18px;
+  --pair-top: 5px;
+  --scene-padding: 30px;
+  --sleeve-size: min(var(--stock-size), calc((100cqi - var(--scene-padding)) * 2 / 3));
+  display: block;
+  padding-top: var(--pair-top);
+}
+.jam-vinyl-pair {
+  position: relative;
+  isolation: isolate;
+  width: calc(var(--sleeve-size) * 1.5);
+  height: var(--sleeve-size);
+  margin-left: auto;
+  left: var(--pair-offset);
+}
+.jam-vinyl-pair > .record {
+  z-index: 0;
+  width: var(--sleeve-size);
+  top: 0;
+  right: 0;
+  pointer-events: none;
+}
+.jam-vinyl-pair > .jam-profile-card {
+  z-index: 1;
+  width: var(--sleeve-size);
+  height: var(--sleeve-size);
+  aspect-ratio: 1;
+  gap: clamp(4px, calc(var(--sleeve-size) / 42), 9px);
+  padding: clamp(8px, calc(var(--sleeve-size) / 21), 17px);
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
+}
+.jam-sleeve__stamp { padding: 5px 7px; }
+.jam-vinyl-pair .invite-visual {
+  width: auto;
+  height: 100%;
+  max-height: 224px;
+  align-self: center;
+  padding: clamp(7px, calc(var(--sleeve-size) / 32), 13px);
+}
+.jam-vinyl-pair .invite-visual img { height: 100%; }
+.jam-vinyl-pair .empty-art { height: 100%; transform: scale(.63); }
+.jam-vinyl-pair .invite-title { font-size: clamp(14px, 4.5cqi, 17px); }
+.jam-vinyl-pair .invite-detail { font-size: clamp(12px, 3.8cqi, 14px); }
 @media (max-width: 900px) {
-  .vinyl-scene:has(.jam-profile-card) { --jam-disc-size: 290px; }
-  .jam-profile-card .join, .jam-profile-card .retry { padding-inline: 14px; }
+  .vinyl-scene:has(.jam-profile-card) {
+    --stock-size: 290px;
+    --pair-offset: 35px;
+    --scene-padding: 12px;
+  }
 }
 @media (max-width: 680px) {
-  .vinyl-scene:has(.jam-profile-card) { --jam-disc-size: 270px; }
-  .jam-profile-card .invite-title { font-size: 15px; }
-  .jam-profile-card .invite-detail { font-size: 11px; }
+  .vinyl-scene:has(.jam-profile-card) {
+    --stock-size: 270px;
+    --pair-offset: 0px;
+    --pair-top: 0px;
+    --scene-padding: 0px;
+    padding-left: 0;
+  }
+  .jam-vinyl-pair .jam-profile-card .join,
+  .jam-vinyl-pair .jam-profile-card .retry { font-size: 13px; }
+}
+@container (max-width: 330px) {
+  .jam-sleeve__label { letter-spacing: .05em; }
+  .jam-profile-card .updated {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .jam-profile-card:has(.retry:not([hidden])) .invite-visual { visibility: hidden; }
 }
