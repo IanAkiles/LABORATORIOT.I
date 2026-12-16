@@ -58,3 +58,7 @@ Para republicar o serviço, use o fluxo de publicação do projeto Sites indicad
 Biblioteca QR: `qrcode-generator`, Kazuhiko Arase, licença MIT preservada no arquivo. Origem: https://github.com/kazuhikoarase/qrcode-generator/blob/master/js/dist/qrcode.js
 
 Logo Spotify: arquivo oficial `Full_Logo_Black_RGB.svg`, obtido em https://developer.spotify.com/images/guidelines/design/2024-spotify-full-logo.zip e preservado sem alteração.
+
+## Conferir as atividades antes da aula
+
+Abra [a página de atividades](laboratorio-ti.html) em uma janela privada e confira cada cartão até o início efetivo do exercício. Um portal que abre não garante que os sites externos estejam disponíveis. Faça a checagem final na rede da escola e, para exercícios de digitação, teste também em um computador com teclado físico. Use dados fictícios no teste e não peça que um aluno se cadastre só para conferir um link.
