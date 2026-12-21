@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atividade de operadores</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;min-height:100svh;padding:20px;background:radial-gradient(#d4e4de 1px,transparent 1px) 0 0/20px 20px,#f3f9f6;color:#123e33;font:16px system-ui,sans-serif}
+main{background:white;text-align:center;width:min(100%,440px);padding:44px 24px;border:1px solid #d9e8e1;border-radius:24px;box-shadow:0 14px 42px #1243310c}
+h1{font-size:clamp(23px,5vw,30px);letter-spacing:-.04em;margin:19px 0 6px}
+p{margin:0 0 28px;color:#516960}
+a,span{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;border-radius:12px;background:#08744f;color:white;font-weight:650;text-decoration:none}
+a:hover{background:#045c40}
+span{background:#eef5f1;color:#425d51;font-weight:500}
+[hidden]{display:none}
+</style>
+<main>
+<svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true">
+<rect width="84" height="84" rx="24" fill="#e5f7ed"/>
+<rect x="25" y="14" width="42" height="56" rx="6" fill="#119962"/>
+<path d="M31 27h30M31 40h30M31 53h30M48 20v44" stroke="white" stroke-width="2"/>
+<rect x="12" y="27" width="32" height="32" rx="5" fill="#07543d"/>
+<path d="M22 35l12 16m0-16L22 51" stroke="white" stroke-width="4"/>
+</svg>
+<h1>Atividade de operadores</h1>
+<p>Planilha do Excel · XLSX</p>
+<a hidden download="V2 ATIVIDADE OPERADORES.xlsx" href="./atividade.xlsx"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Baixar planilha</a>
+<span role="status">Verificando disponibilidade…</span>
+</main>
+<script>
+const link=document.querySelector('a'), statusBox=document.querySelector('span')
+async function verificar(){
+  try{
+    const resposta=await fetch(link.href,{method:'HEAD',cache:'no-store'})
+    if(resposta.ok){link.hidden=false;statusBox.hidden=true;return}
+  }catch{}
+  statusBox.textContent='Planilha indisponível no momento.'
+  setTimeout(verificar,30000)
+}
+verificar()
+</script>
+</html>
